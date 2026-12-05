@@ -47,7 +47,7 @@ dependencies = [
   "prometheus-client",
   "pydantic",
   "pyyaml",
-  "sqlalchemy>=2",
+  "sqlalchemy>=2.1",
   "structlog",
 ]
 urls."Issue Tracker" = "https://github.com/albertodonato/query-exporter/issues"
@@ -72,7 +72,7 @@ docker-dbs = [
   "ibm-db-sa; platform_machine=='x86_64'",
   "mysqlclient",
   "oracledb",
-  "psycopg2",
+  "psycopg[binary]",
   "pymssql",
   "teradatasqlalchemy",
 ]
@@ -86,7 +86,7 @@ integration-tests = [
 integration-tests-dbs = [
   "mysqlclient",
   "oracledb",
-  "psycopg2-binary",
+  "psycopg[binary]",
   "pymssql",
 ]
 tests = [

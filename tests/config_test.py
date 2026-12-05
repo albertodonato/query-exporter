@@ -49,7 +49,7 @@ class TestLoadConfig:
         config_file = write_config(cfg)
         with pytest.raises(ConfigError) as err:
             load_config([config_file])
-        assert str(err.value) == 'Module "psycopg2" not found'
+        assert str(err.value) == 'Module "psycopg" not found'
 
     def test_load_databases_labels_not_all_same(
         self, write_config: ConfigWriter
