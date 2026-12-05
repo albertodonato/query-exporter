@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 from functools import cached_property
-from typing import Any
+from typing import Any, ClassVar
 
 import sqlalchemy as sa
 from sqlalchemy.exc import DatabaseError, OperationalError
@@ -12,7 +12,8 @@ class DatabaseServer(DockerService):
     dialect: str
 
     username = "query_exporter"
-    database = "query_exporter"
+    database: str | None = "query_exporter"
+    query: ClassVar[dict[str, str]] = {}
     password = "query_exporter"
 
     startup_wait_timeout = 60.0
@@ -31,6 +32,7 @@ class DatabaseServer(DockerService):
             host=self.host_ip,
             port=self.host_port,
             database=self.database,
+            query=self.query,
         ).render_as_string(hide_password=False)
 
     @property
@@ -43,6 +45,7 @@ class DatabaseServer(DockerService):
             host=self.name,
             port=self.port,
             database=self.database,
+            query=self.query,
         ).render_as_string(hide_password=False)
 
     def check_ready(self) -> bool:
@@ -168,7 +171,8 @@ class Oracle(DatabaseServer):
 
     startup_wait_timeout = 60.0
 
-    database = "?service_name=FREEPDB1"
+    database = None
+    query: ClassVar[dict[str, str]] = {"service_name": "FREEPDB1"}
 
     def docker_config(self) -> dict[str, Any]:
         return super().docker_config() | {

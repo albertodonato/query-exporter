@@ -53,7 +53,7 @@ class TestCreateDBEngine:
         config = schema.Database(dsn="postgresql:///foo")
         with pytest.raises(DatabaseError) as error:
             create_db_engine(config)
-        assert str(error.value) == 'Module "psycopg2" not found'
+        assert str(error.value) == 'Module "psycopg" not found'
 
     def test_instantiate_invalid_dsn(self) -> None:
         dsn = "unknown:///db"
