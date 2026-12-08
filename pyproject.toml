@@ -74,6 +74,7 @@ docker-dbs = [
   "oracledb",
   "psycopg[binary]",
   "pymssql",
+  "sqlalchemy-oceanbase",
   "teradatasqlalchemy",
 ]
 integration-tests = [
@@ -88,6 +89,7 @@ integration-tests-dbs = [
   "oracledb",
   "psycopg[binary]",
   "pymssql",
+  "sqlalchemy-oceanbase",
 ]
 tests = [
   "pytest-asyncio",

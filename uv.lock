@@ -1539,6 +1539,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pymysql"
+version = "1.2.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c8/69/808dc3d9bcc7d2841cdc2909b978c64eb1c450b7cd7b42d5907f7de7567d/pymysql-1.2.4.tar.gz", hash = "sha256:491558165b8e11f3644c5f9cfb30cc9c9111ffd54e53d3aa91b9a0a20be2294f", size = 51598, upload-time = "2026-11-09T09:37:09.356Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a3/60/acffa1e7261fdc68fadf6f196b66058e03dcb3df239f2c0acbfd11165845/pymysql-1.2.4-py3-none-any.whl", hash = "sha256:e169bed906168fffd0088925f45b3df024c2775c6fd128da0df773d47c458840", size = 46892, upload-time = "2026-11-09T09:37:07.987Z" },
+]
+
+[[package]]
 name = "pyproject-fmt"
 version = "2.31.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1776,6 +1785,7 @@ docker-dbs = [
     { name = "oracledb" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pymssql" },
+    { name = "sqlalchemy-oceanbase" },
     { name = "teradatasqlalchemy" },
 ]
 integration-tests = [
@@ -1787,12 +1797,14 @@ integration-tests = [
     { name = "pytest-asyncio" },
     { name = "pytest-docker" },
     { name = "requests" },
+    { name = "sqlalchemy-oceanbase" },
 ]
 integration-tests-dbs = [
     { name = "mysqlclient" },
     { name = "oracledb" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pymssql" },
+    { name = "sqlalchemy-oceanbase" },
 ]
 tests = [
     { name = "pytest-asyncio" },
@@ -1835,6 +1847,7 @@ docker-dbs = [
     { name = "oracledb" },
     { name = "psycopg", extras = ["binary"] },
     { name = "pymssql" },
+    { name = "sqlalchemy-oceanbase" },
     { name = "teradatasqlalchemy" },
 ]
 integration-tests = [
@@ -1846,12 +1859,14 @@ integration-tests = [
     { name = "pytest-asyncio" },
     { name = "pytest-docker" },
     { name = "requests" },
+    { name = "sqlalchemy-oceanbase" },
 ]
 integration-tests-dbs = [
     { name = "mysqlclient" },
     { name = "oracledb" },
     { name = "psycopg", extras = ["binary"] },
     { name = "pymssql" },
+    { name = "sqlalchemy-oceanbase" },
 ]
 tests = [
     { name = "pytest-asyncio" },
@@ -1976,6 +1991,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b5/9d/5866c82d67677126c3d541878f58ee21151ee01bd99585580a6adb400037/sqlalchemy-2.1.10-cp315-cp315t-win_amd64.whl", hash = "sha256:e8d45e7c12e66b4c17e3d34b70ff4c9ef3531c23030d3217f01f21e0bdf673c3", size = 2526949, upload-time = "2026-12-04T22:42:17.798Z" },
     { url = "https://files.pythonhosted.org/packages/39/9d/cddccf6c6c9118d0307ab43feacef8aad9160a5a76b3e893eaff787cffbe/sqlalchemy-2.1.10-cp315-cp315t-win_arm64.whl", hash = "sha256:1be67991475d13a06bb05aa3a4405416a691381d44e5fdfe8dd5f611ba40925d", size = 2448556, upload-time = "2026-12-04T23:16:17.942Z" },
     { url = "https://files.pythonhosted.org/packages/1d/b2/f7d6a749946b0e032f322f2fa8088084717b5a1aa75432bd9496f2f58518/sqlalchemy-2.1.10-py3-none-any.whl", hash = "sha256:36e0fa81c6913ea27d3d7785a9ee93e3d136563cb70b24b87286de3cd37cf12c", size = 2077325, upload-time = "2026-12-04T22:30:00.48Z" },
+]
+
+[[package]]
+name = "sqlalchemy-oceanbase"
+version = "0.1.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pymysql" },
+    { name = "sqlalchemy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/19/a9/20efd83976422bbc5c8ca46c09236b1ab55da88b572d26da904fb8073bd3/sqlalchemy_oceanbase-0.1.6.tar.gz", hash = "sha256:bf15c01ca8b471b2b258640352922f21ae15deca24ca31aebeb42c23658a23a9", size = 3847, upload-time = "2025-04-21T08:11:10.126Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/68/7b/c66495328f6b3d59770e1f07f7f30e1750929007170373b5fce3f20771e2/sqlalchemy_oceanbase-0.1.6-py3-none-any.whl", hash = "sha256:a951ed64300c1533c721bac45d4501db8faec71324cdb80e188aab4aeaa4b2f2", size = 5108, upload-time = "2025-04-21T08:11:09.226Z" },
 ]
 
 [[package]]

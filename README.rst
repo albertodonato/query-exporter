@@ -211,6 +211,7 @@ The image has support for connecting the following databases:
 - Oracle (``oracle+oracledb://``)
 - ClickHouse (``clickhouse+native://``)
 - Teradata (``teradatasql://``)
+- OceanBase (``mysql+oceanbase://``)
 
 Automated builds from the ``main`` branch are available on the `GitHub container registry`_ via::
 

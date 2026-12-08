@@ -161,6 +161,30 @@ class MSSQLServer(DatabaseServer):
         }
 
 
+class OceanBase(DatabaseServer):
+    name = "oceanbase"
+
+    image = "oceanbase/oceanbase-ce"
+    port = 2881
+
+    dialect = "mysql+oceanbase"
+
+    username = "root@test"
+    database = "query_exporter"
+
+    startup_wait_timeout = 300.0
+
+    def docker_config(self) -> dict[str, Any]:
+        return super().docker_config() | {
+            "environment": {
+                "MODE": "slim",
+                "OB_TENANT_NAME": "test",
+                "OB_TENANT_PASSWORD": self.password,
+                "OB_DATABASE": self.database,
+            },
+        }
+
+
 class Oracle(DatabaseServer):
     name = "oracle"
 
@@ -185,5 +209,6 @@ class Oracle(DatabaseServer):
 
 
 DATABASE_SERVERS = {
-    server.name: server for server in (PostgreSQL, MySQL, MSSQLServer, Oracle)
+    server.name: server
+    for server in (PostgreSQL, MySQL, MSSQLServer, OceanBase, Oracle)
 }
